@@ -11,38 +11,44 @@
 
 # На входе
 
-var1 = '5 4'       # количество элементов первого и второго множества
-var2 = '10 30 5 7 9' # элементы первого множества через пробел
-var3 = '2 30 4 5'   # элементы второго множества через пробел
+var1 = '3 4'       # количество элементов первого и второго множества
+var2 = '1 2 3' # элементы первого множества через пробел
+var3 = '1 2 3 4'   # элементы второго множества через пробел
 
 # На выходе
 
 # 3 5 
-def sort(list):
-    size = len(list)
+
+def sort(arg):
+    size = len(arg)
+    numb = [int(i) for i in arg]
     for i in range(size - 1):
         min_position = i
         for j in range(i, size):
-            if list[j] < list[min_position]:
+            if numb[j] < numb[min_position]:
                 min_position = j
-        temp = list[i]
-        list[i] = list[min_position]
-        list[min_position] = list[i]
-    print(list)
-    return list
+        numb[i], numb[min_position] = numb[min_position], numb[i]
+    result = [str(i) for i in numb]
+    return result
 
 def createset(arg):
     newset = set()
     for i in arg:
-        if i != ' ':
+        if i != " ":
             newset.add(i)
     return newset
 
-newset = set()
-for i in createset(var2.split(' ')):
-    for j in createset(var3.split(' ')):
-        if j == i:
-            newset.add(j)
+def createlist(arg):
+    newlist = arg.split(" ")
+    return newlist
 
-newlist = list(newset)
-sort(newlist)
+list1 = createlist(var1)
+list2 = createlist(var2)
+list3 = createlist(var3)
+
+if int(list1[0]) > int(list1[1]):
+    x = list(createset(list3).intersection(createset(list2)))
+    print(" ".join(sort(x)))
+else:
+    y = list(createset(list2).intersection(createset(list3)))
+    print(" ".join(sort(y)))
