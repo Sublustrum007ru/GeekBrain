@@ -1,78 +1,69 @@
+<<<<<<< HEAD
 import java.util.Arrays;
-import java.util.ArrayList;
 
-class Answer{
-    public static void analyzeNumbers(Integer[] arr){
-        Integer[] sortArr = sortArray(arr);
-        ArrayList<Integer> array = new ArrayList<>();
-        for(int i = 0; i < sortArr.length; i++){
-            array.add(sortArr[i]);
+// Не удаляйте этот класс - он нужен для вывода результатов на экран и проверки
+public class programm{ 
+    public static int [] mergeSort(int[] a) {
+        int length = a.length;
+        if(length < 2) {
+            return a;
         }
-        System.out.println(array);
-        int minArr = minArr(arr);
-        System.out.println("Minimum is " + minArr);
-        int maxArr = maxArr(arr);
-        System.out.println("Maximum is " + maxArr);
-        double averageArr = averageArr(arr);
-        System.out.println("Average is = " + averageArr);
+
+        int[] arrayB = new int[length / 2];
+        int[] arrayC = new int[length - arrayB.length];
+        
+        System.arraycopy(a, 0, arrayB, 0, length / 2);
+        System.arraycopy(a, length / 2, arrayC, 0, length - arrayB.length);
+        
+        arrayB = mergeSort(arrayB);
+        arrayC = mergeSort(arrayC);
+
+        return merge(arrayB, arrayC);
     }
-    public static Integer[] sortArray(Integer[] arr){
-        for(int i = 0; i < arr.length; i++){
-            for(int j = 0; j < arr.length; j++){
-                if(arr[i] < arr[j]){
-                    int temp = arr[j];
-                    arr[j] = arr[i];
-                    arr[i] = temp;
-                }
+
+    public static int[] merge(int[] arrayA, int[] arrayB){
+        int positionA = 0;
+        int positionB = 0;
+        int[] arrayC = new int[arrayA.length + arrayB.length];
+        int i = 0;
+        
+        while(positionA < arrayA.length && positionB < arrayB.length){
+            if(arrayA[positionA] < arrayB[positionB]){
+                arrayC[i] = arrayA[positionA];
+                positionA++;
+                i++;
+            }else{
+                arrayC[i] = arrayB[positionB];
+                positionB++;
+                i++;
             }
         }
-        return arr;
-    }
-    public static int minArr(Integer[] arr){
-        int min = arr[0];
-        for(int i = 1; i < arr.length; i++){
-            if(arr[i] < min){
-                min = arr[i];
-            }
+        while(positionA < arrayA.length){
+            arrayC[i] = arrayA[positionA];
+            positionA++;
+            i++;
         }
-        return min;
-    }
-    public static int maxArr(Integer[] arr){
-        int max = arr[0];
-        for(int i = 1; i < arr.length; i++){
-            if(arr[i] > max){
-                max = arr[i];
-            }
+        while(positionB < arrayB.length){
+            arrayC[i] = arrayB[positionB];
+            positionB++;
+            i++;
         }
-        return max;
-    }
-    public static double averageArr(Integer[] arr){
-        double summ = 0;
-        for(int i = 0; i < arr.length; i++){
-            summ = summ + arr[i];
 
-        }
-        double average = summ / arr.length;
-        return average;
+        return arrayC;
     }
-}
-
-public class programm{
     public static void main(String[] args) { 
-      Integer[] arr = {};
-      
-      if (args.length == 0) {
+        int[] a;
+
+        if (args.length == 0) {
         // При отправке кода на Выполнение, вы можете варьировать эти параметры
-        arr = new Integer[]{-2, -1, 0, 1, 2, 3, 4, 5};
-      }
-      else{
-        arr = Arrays.stream(args[0].split(", "))
-                        .map(Integer::parseInt)
-                        .toArray(Integer[]::new);
-      }     
-      
-      Answer ans = new Answer();      
-      ans.analyzeNumbers(arr);
+            a = new int[]{5, 1, 6, 2, 3, 4, -76, -7, 76, 653, 123};
+        } else {
+            a = Arrays.stream(args[0].split(", ")).mapToInt(Integer::parseInt).toArray();
+        }
+
+        // MergeSort answer = new MergeSort();
+        String itresume_res = Arrays.toString(mergeSort(a));
+        System.out.println(itresume_res);
     }
 
 }
