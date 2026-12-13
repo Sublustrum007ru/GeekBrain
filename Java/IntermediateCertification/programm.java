@@ -2,8 +2,6 @@ package IntermediateCertification;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Comparator;
-import java.util.stream.Collectors;
 
 class PhoneBook {
     private static HashMap<String, ArrayList<Integer>> phoneBook = new HashMap<>();

@@ -21,3 +21,21 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# Personal phone book
+/Java/test/myPhoneBook.txt
+
+# Python virtual environments
+.Python/
+venv/
+.venv/
+env/
+
+# Python virtual environments
+.Python/
+venv/
+.venv/
+env/
+
+# Local project archive
+/Java/IntermediateCertification.rar
