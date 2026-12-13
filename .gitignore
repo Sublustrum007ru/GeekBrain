@@ -1,0 +1,23 @@
+# .NET
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+
+# Java / IDE
+.idea/
+*.iml
+*.class
+out/
+target/
+.gradle/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
