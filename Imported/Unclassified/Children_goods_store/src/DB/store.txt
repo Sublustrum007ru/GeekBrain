@@ -1,0 +1,2 @@
+Id: 1 Name: Cat Count: 10 Chanse: 32
+Id: 2 Name: Dog Count: 16 Chanse: 25
