@@ -39,3 +39,8 @@ env/
 
 # Local project archive
 /Java/IntermediateCertification.rar
+
+# Local databases and personal data
+/Imported/Java/gb-notebook/db.txt
+/Imported/Python/Seminar8_file_system/db/data_1.txt
+/Imported/Python/Seminar8_file_system/db/data_2.txt
